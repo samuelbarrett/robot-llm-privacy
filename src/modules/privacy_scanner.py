@@ -8,7 +8,7 @@ from retico_core.text import SpeechRecognitionIU, TextIU
 from pydantic import BaseModel
 from ollama import chat
 
-from classes.privacy_text_iu import PrivacyTextIU
+from retico_classes.privacy_text_iu import PrivacyTextIU
 
 """
 PrivacyScannerModule
@@ -16,14 +16,18 @@ PrivacyScannerModule
 Parse SpeechRecognitionIU objects for potential privacy-sensitive information using an LLM.
 If a private disclosure is detected, the module flags this for downstream modules to handle appropriately.
 
-Supports two modes of detection:
+detection_mode:
  - keyword: keyword-based detection from a list of known/decided privacy-sensitive words
  - llm: uses an LLM to infer potential disclosures of private information
+ 
+batch_mode:
+ - accumulate: accumulate ADD IUs, running the scanner multiple times as context accumulates. Wipes on end of utterance.
+ - discrete: run the scanner on groups of ADD IUs up to SCAN_BATCH_MAX_SIZE, without overlap between groups.
 """
 
 
 POLL_INTERVAL = 0.1  # seconds
-SCAN_CHUNK_MAX_SIZE = 8  # max IUs to send to the LLM at once
+SCAN_BATCH_MAX_SIZE = 8  # max IUs to send to the LLM at once
 PRIVACY_VIOLATION_WORDS = [
     "password",
     "social security number",
@@ -35,9 +39,10 @@ PRIVACY_VIOLATION_WORDS = [
 
 
 class PrivacyScannerModule(AbstractModule):
-    def __init__(self, model: str, system_prompt: str, mode: str = "llm", debug: bool = False, **kwargs):
+    def __init__(self, model: str, system_prompt: str, detection_mode: str = "llm", batch_mode: str = "accumulate", debug: bool = False, **kwargs):
         super().__init__(**kwargs)
-        self.mode = mode
+        self.batch_mode = batch_mode
+        self.detection_mode = detection_mode
         self.model = model
         self.system_prompt = system_prompt
         self.debug = debug
@@ -106,14 +111,14 @@ class PrivacyScannerModule(AbstractModule):
                 else:
                     batch.append((iu, ut))
 
-                if end_of_utterance or len(batch) >= SCAN_CHUNK_MAX_SIZE:
+                if end_of_utterance or len(batch) >= SCAN_BATCH_MAX_SIZE:
                     um = UpdateMessage()
                     with self.iu_revocation_lock:
                         # only process unrevoked ADD IUs
                         process_batch = [(iu, ut) for iu, ut in batch if (not iu.revoked and ut == UpdateType.ADD)]
                     
                     if process_batch:
-                        disclosure_detected = self.disclosure_scan_llm(process_batch) if self.mode == "llm" else self.disclosure_scan_text(process_batch)
+                        disclosure_detected = self.disclosure_scan_llm(process_batch) if self.detection_mode == "llm" else self.disclosure_scan_text(process_batch)
                         um = self.populate_update_message(um, process_batch, disclosure_detected) # include revoked IUs in update message
 
                     if end_of_utterance:

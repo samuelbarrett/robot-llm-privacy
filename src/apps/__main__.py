@@ -41,7 +41,7 @@ text_callback = retico_core.debug.CallbackModule(callback=text_candidate_callbac
 asr = WhisperASRModule()
 tts = SpeechBrainTTSModule(language="en")
 audio_filter = AudioGatingModule(tts, sleep_interval=AUDIO_GATE_SLEEP_INTERVAL)
-privacy_scanner = PrivacyScannerModule(mode="llm", model=PRIVACY_SCANNER_MODEL, system_prompt=PRIVACY_SCANNER_SYSTEM_ROLE, debug=False)
+privacy_scanner = PrivacyScannerModule(detection_mode="llm", model=PRIVACY_SCANNER_MODEL, system_prompt=PRIVACY_SCANNER_SYSTEM_ROLE, debug=False)
 llm_forwarder = ConditionalModule(condition=LLM_PATH_CONDITION)
 tts_forwarder = ConditionalModule(condition=TTS_PATH_CONDITION)
 

@@ -1,7 +1,7 @@
 from retico_core import AbstractModule, UpdateMessage, UpdateType
 from retico_core.text import TextIU
 
-from classes.conditional_update_message import ConditionalUpdateMessage
+from retico_classes.conditional_update_message import ConditionalUpdateMessage
 
 
 class ConditionalModule(AbstractModule):
