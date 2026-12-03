@@ -1,0 +1,257 @@
+[
+    [
+        {
+            "joint_space": {
+                "body_yaw": -0.009133566504976098,
+                "head_yaw": -0.03791024274074073,
+                "head_roll": -0.04017381909974427,
+                "right_elbow": 1.0396599371289537,
+                "left_shoulder": -0.9607615100479934,
+                "head_pitch": -0.3818233749874478,
+                "left_elbow": -0.8605129190659274,
+                "right_shoulder": 0.9999282172916668
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        938
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": 0.06711185823221522,
+                "head_yaw": 0.06221168039506164,
+                "head_roll": -0.7566069263785167,
+                "right_elbow": 1.0306360328467152,
+                "left_shoulder": -0.9174351736309474,
+                "head_pitch": -0.4131203729372386,
+                "left_elbow": -1.2133425724879854,
+                "right_shoulder": 0.6872233929750002
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        563
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": 0.007545120156284613,
+                "head_yaw": 0.020413207629629504,
+                "head_roll": -0.07365200168286457,
+                "right_elbow": 0.806843206647202,
+                "left_shoulder": -0.9156299096135705,
+                "head_pitch": -0.5320489651464435,
+                "left_elbow": -1.3632494718693777,
+                "right_shoulder": 0.8653924207833337
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        712
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": -0.04566783252488027,
+                "head_yaw": 0.024301437654320912,
+                "head_roll": 0.5691291039130437,
+                "right_elbow": 1.0161977859951337,
+                "left_shoulder": -0.7116350756499792,
+                "head_pitch": -0.11892859220920515,
+                "left_elbow": -1.2005456420529885,
+                "right_shoulder": 0.858120215566667
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        585
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": 0.0011913347615186698,
+                "head_yaw": 0.020413207629629504,
+                "head_roll": -0.2410429145984656,
+                "right_elbow": 0.6714846424136254,
+                "left_shoulder": -0.8127298606230864,
+                "head_pitch": -0.1752631885188285,
+                "left_elbow": -0.9683727613037585,
+                "right_shoulder": 0.8617563181750001
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        530
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": 0.21007202961444893,
+                "head_yaw": -0.20899236382716047,
+                "head_roll": 0.22765164156521722,
+                "right_elbow": 0.38632926709489057,
+                "left_shoulder": -0.8686930451617707,
+                "head_pitch": -0.7573873503849372,
+                "left_elbow": -1.218826971245841,
+                "right_shoulder": 0.2727076956250001
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        902
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": 0.10444034742646502,
+                "head_yaw": -0.06026756538271605,
+                "head_roll": 0.04017381909974427,
+                "right_elbow": 0.5577834484574209,
+                "left_shoulder": -0.8704983091791476,
+                "head_pitch": -0.42563917211715463,
+                "left_elbow": -1.0999983314922983,
+                "right_shoulder": 0.3381575425750001
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        860
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": -0.04805050204791739,
+                "head_yaw": -0.06026756538271605,
+                "head_roll": -0.24773855111508958,
+                "right_elbow": 0.7202137255377128,
+                "left_shoulder": -1.0997668393860156,
+                "head_pitch": -0.9764663360334727,
+                "left_elbow": -0.9464351662723353,
+                "right_shoulder": 0.5726861608125
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        857
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": -0.04566783252488027,
+                "head_yaw": -0.04763081780246914,
+                "head_roll": -0.9173022027774937,
+                "right_elbow": 0.7310424106763991,
+                "left_shoulder": -1.0979615753686387,
+                "head_pitch": -0.594642961046025,
+                "left_elbow": -0.9354663687566237,
+                "right_shoulder": 0.7817620607916671
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        526
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": -0.013898905551050555,
+                "head_yaw": 0.08165283051851846,
+                "head_roll": -0.25443418763171355,
+                "right_elbow": 0.5884647230170317,
+                "left_shoulder": -1.0997668393860156,
+                "head_pitch": -0.5445677643263598,
+                "left_elbow": -0.7745906718595196,
+                "right_shoulder": 0.8635743694791669
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        850
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": -0.016281575074087673,
+                "head_yaw": -0.16816594856790124,
+                "head_roll": -0.25443418763171355,
+                "right_elbow": 0.2978950051289537,
+                "left_shoulder": -1.0690773510906082,
+                "head_pitch": -0.2253383852384936,
+                "left_elbow": -0.5826367153345655,
+                "right_shoulder": 0.5745042121166664
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        551
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": -0.12747281948249167,
+                "head_yaw": 0.007776460049382816,
+                "head_roll": -0.2410429145984656,
+                "right_elbow": 0.8104527683600973,
+                "left_shoulder": -0.6484508350417872,
+                "head_pitch": -0.2691541823682009,
+                "left_elbow": -0.964716495465188,
+                "right_shoulder": 0.9326603190375
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        679
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": -0.041696716653151444,
+                "head_yaw": 0.1244233607901235,
+                "head_roll": 0.30130364324808223,
+                "right_elbow": 0.48739699505596135,
+                "left_shoulder": -0.4679244333040957,
+                "head_pitch": -0.669755756125523,
+                "left_elbow": -1.0542950085101666,
+                "right_shoulder": 1.0599239103291669
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        616
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": -0.09252699981127899,
+                "head_yaw": -0.06318373790123455,
+                "head_roll": -0.4486076466138105,
+                "right_elbow": 0.48920177591240877,
+                "left_shoulder": -0.7802351083103019,
+                "head_pitch": -0.35052637703765677,
+                "left_elbow": -0.831262792357363,
+                "right_shoulder": 1.0617419616333332
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        532
+    ],
+    [
+        {
+            "joint_space": {
+                "body_yaw": 0.01787002142277916,
+                "head_yaw": 0.011664690074074002,
+                "head_roll": 0.13391273033248074,
+                "right_elbow": 0.7274328489635036,
+                "left_shoulder": -1.0167246945866775,
+                "head_pitch": -0.6634963565355648,
+                "left_elbow": -0.8166377290030807,
+                "right_shoulder": 0.9253881138208333
+            },
+            "world_space": {},
+            "servos_enabled": false
+        },
+        777
+    ]
+]

@@ -6,13 +6,15 @@ from retico_core import AbstractModule, UpdateMessage, UpdateType
 from retico_core.text import SpeechRecognitionIU, TextIU
 from sota_thinclient import ConnectionManager
 
-from classes.conditional_update_message import ConditionalUpdateMessage
-from classes.interruption import (
+from retico_classes.conditional_update_message import ConditionalUpdateMessage
+from modules.interruption import (
     HighSeverityRobotInterruption,
     LowSeverityRobotInterruption,
 )
-from classes.privacy_text_iu import PrivacyTextIU
+from retico_classes.privacy_text_iu import PrivacyTextIU
 from modules.ollama_output_parser_gate import OllamaOutputParserGate
+
+from modules.motion_controller import MotionController
 
 """
 DialogManagerModule
@@ -42,6 +44,7 @@ class DialogManagerModule(AbstractModule):
         super().__init__()
         self.sota = sota
         self.llm_gate_module: OllamaOutputParserGate = gate_module
+        self.motion_controller = MotionController(sota, self)
         self.llm_path = llm_path
         self.tts_path = tts_path
         self.current_input = []
@@ -63,6 +66,11 @@ class DialogManagerModule(AbstractModule):
     @staticmethod
     def output_iu():
         return TextIU
+
+    def stop(self):
+        self.motion_controller.send_pose_clear_and_add("lights/eyes_off", 100)
+        self.motion_controller.finish()
+        super().stop()
 
     def run(self):
         super().run()

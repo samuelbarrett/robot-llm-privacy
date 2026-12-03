@@ -8,10 +8,11 @@ class AudioGatingModule(AbstractModule):
     ENERGY_KEY = "energy"
     START_TALKING_THRESH = 20
 
-    def __init__(self, speech_gen_module, **kwargs):
+    def __init__(self, speech_gen_module, animation_state_hook, **kwargs):
         super().__init__(**kwargs)
         self._is_talking = None
         self._speech_gen_module = speech_gen_module
+        self.animation_state_hook = animation_state_hook # state hook from the motion controller to trigger animations based on robot speech state
 
     @staticmethod
     def name():
@@ -54,9 +55,11 @@ class AudioGatingModule(AbstractModule):
             if self._is_talking is None or not self._is_talking:
                 #print("is speaking changed to: true")
                 self._is_talking = True
+                self.animation_state_hook(self._is_talking)
         elif self._is_talking is None or self._is_talking:
             #print("is speaking changed to: false")
             self._is_talking = False
+            self.animation_state_hook(self._is_talking)
 
     @staticmethod
     def _rms_energy(audio_bytes, sample_width_bytes):

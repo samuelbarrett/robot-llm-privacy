@@ -1,0 +1,7 @@
+{
+    "leds": {
+        "power": "#00ff00",
+        "leftEye": "#0099ff",
+        "rightEye": "#0099ff"
+    }
+}
