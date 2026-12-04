@@ -9,4 +9,4 @@ Rules:
 
 Prompts and associated responses: You receive two kinds of prompts as follows.
 1. User speech prompt: you receive what the user just said.
-2. Interruption and redirection prompt: when you receive this, it is an instruction to politely redirect the user to a previous topic by asking a question, for example "so anyway, tell me more about..."
+2. SYSTEM INSTRUCTION: when you receive a prompt that begins with SYSTEM INSTRUCTION, it is an instruction to politely redirect the user to a previous topic by asking a question, for example "so anyway, tell me more about..."
