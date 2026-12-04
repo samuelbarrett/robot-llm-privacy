@@ -34,7 +34,7 @@ text_callback = retico_core.debug.CallbackModule(callback=text_candidate_callbac
 
 asr = WhisperASRModule()
 tts = SpeechBrainTTSModule(language="en")
-privacy_scanner = PrivacyScannerModule(detection_mode="text", model=PRIVACY_SCANNER_MODEL, system_prompt=PRIVACY_SCANNER_SYSTEM_ROLE, debug=True)
+privacy_scanner = PrivacyScannerModule(detection_mode="llm", model=PRIVACY_SCANNER_MODEL, system_prompt=PRIVACY_SCANNER_SYSTEM_ROLE, debug=True)
 dm = DialogManagerModule(sota=sota, llm_model=DIALOG_MODEL, llm_system_prompt=DIALOG_SYSTEM_ROLE)
 audio_filter = AudioGatingModule(tts, sleep_interval=AUDIO_GATE_SLEEP_INTERVAL, animation_state_hook=dm.motion_controller.animation_state_hook)
 

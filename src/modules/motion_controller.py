@@ -11,7 +11,7 @@ from collections import deque
 from sota_thinclient import ConnectionManager
 from sota_thinclient.pose import SotaState, Command
 
-from modules.interruption import HighSeverityRobotInterruption
+from modules.interruption import HighSeverityRobotInterruption, LowSeverityRobotInterruption
 
 
 WORKER_TIMEOUT_INTERVAL_S = 0.5
@@ -23,8 +23,8 @@ LOW_INTERRUPTION_ANIMS = [
     "interrupt/3_low_thinking",
 ]
 HIGH_INTERRUPTION_ANIMS = [
-    "interrupt/4_high_hands",
-    "interrupt/5_high_turn_away",
+    "interrupt/4_high_wave1",
+    "interrupt/5_high_wave2",
 ]
 POSES_DIR = "animations/poses"
 HOLD_INTERUPTION_POSE_MS = 1000
@@ -96,19 +96,11 @@ class MotionController:
         Hook function to trigger animations based on talking state and interruption state. 
         This function is called by the AudioGatingModule when the talking state changes.
         """
-        def get_interruption_pose():
-            if isinstance(self.dm.active_interruption, HighSeverityRobotInterruption):
-                return (random.choice(HIGH_INTERRUPTION_ANIMS), 500)
-            else:
-                return (random.choice(LOW_INTERRUPTION_ANIMS), 800)
-
         if is_talking:
             self.send_pose_clear_and_add("lights/eyes_active", 100)
             if self.dm.active_interruption:
                 self.stop_animation()
-                pose, msec = get_interruption_pose()
-                self.send_pose_append(pose, msec)
-                self.send_pose_append(pose, HOLD_INTERUPTION_POSE_MS)
+                self.send_interruption_poses(self.dm.active_interruption)
                 self.send_pose_append("neutral", 850)
             elif not self.dm.active_interruption:
                 self.current_anim_is_talk = True
@@ -116,6 +108,21 @@ class MotionController:
         elif not is_talking:
             self.stop_animation()
             self.send_pose_prepend("lights/eyes_idle", 100)
+            
+    def send_interruption_poses(self, interruption):
+        """Send interruption pose(s) based on severity."""
+        if isinstance(interruption, LowSeverityRobotInterruption):
+            pose = random.choice(LOW_INTERRUPTION_ANIMS)
+            self.send_pose_append(pose, 800)
+            self.send_pose_append(pose, HOLD_INTERUPTION_POSE_MS)
+        elif isinstance(interruption, HighSeverityRobotInterruption):
+            self.send_pose_append(HIGH_INTERRUPTION_ANIMS[0], 950)
+            self.send_pose_append(HIGH_INTERRUPTION_ANIMS[1], 350)
+            self.send_pose_append(HIGH_INTERRUPTION_ANIMS[0], 500)
+            self.send_pose_append(HIGH_INTERRUPTION_ANIMS[1], 350)
+            self.send_pose_append(HIGH_INTERRUPTION_ANIMS[0], 500)
+            self.send_pose_append(HIGH_INTERRUPTION_ANIMS[1], 350)
+            self.send_pose_append(HIGH_INTERRUPTION_ANIMS[1], 500) # hold pose slightly
 
     def start_animation(self, animation_name: str, loop: bool = False):
         """Start an animation. The animation will be loaded from a JSON file and executed in sequence."""
