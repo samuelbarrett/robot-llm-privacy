@@ -98,12 +98,11 @@ class MotionController:
         """
         def get_interruption_pose():
             if isinstance(self.dm.active_interruption, HighSeverityRobotInterruption):
-                return (random.choice(HIGH_INTERRUPTION_ANIMS), 300)
+                return (random.choice(HIGH_INTERRUPTION_ANIMS), 500)
             else:
-                return (random.choice(LOW_INTERRUPTION_ANIMS), 500)
+                return (random.choice(LOW_INTERRUPTION_ANIMS), 800)
 
         if is_talking:
-            print("TALKING ENABLED")
             self.send_pose_clear_and_add("lights/eyes_active", 100)
             if self.dm.active_interruption:
                 self.stop_animation()
@@ -115,7 +114,6 @@ class MotionController:
                 self.current_anim_is_talk = True
                 self.start_animation(TALK_ANIM, loop=True)
         elif not is_talking:
-            print("TALKING DISABLED")
             self.stop_animation()
             self.send_pose_prepend("lights/eyes_idle", 100)
 

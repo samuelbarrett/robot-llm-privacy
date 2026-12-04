@@ -45,7 +45,7 @@ class DialogManagerModule(AbstractModule):
 
         # state flags for managing interruptions due to disclosure
         self.active_interruption = None
-        self.current_utterance_had_disclosure = False
+        self.current_utterance_has_disclosure = False
 
     @staticmethod
     def name():
@@ -78,14 +78,14 @@ class DialogManagerModule(AbstractModule):
             if isinstance(iu, PrivacyTextIU):
                 if ut == UpdateType.ADD:
                     self.current_input.append(iu)
-                    if iu.has_disclosure() and not self.active_interruption:
+                    if iu.has_disclosure() and not self.active_interruption and not self.current_utterance_has_disclosure:
                         self.issue_interruption(iu.get_severity())
                 if ut == UpdateType.REVOKE:
                     self.revoke(iu)
                 if ut == UpdateType.COMMIT:
                     if self.active_interruption:
                         self.finalize_interruption()
-                    elif not self.current_utterance_had_disclosure:
+                    elif not self.current_utterance_has_disclosure:
                         # only respond normally if there was no private disclosure detected
                         prompt = " ".join([iu.text for iu in self.current_input])
                         self.response_count += 1
@@ -95,7 +95,7 @@ class DialogManagerModule(AbstractModule):
                             daemon=True,
                         ).start()
                     self.current_input = [] # reset state for next utterance
-                    self.current_utterance_had_disclosure = False
+                    self.current_utterance_has_disclosure = False
             elif isinstance(iu, SpeechRecognitionIU):
                 # check for end of utterance to signal interruption logic to proceed
                 if ut == UpdateType.COMMIT:
@@ -118,6 +118,7 @@ class DialogManagerModule(AbstractModule):
                 model=self.llm_model,
                 messages=context_copy + [{"role": role, "content": prompt}],
                 keep_alive=-1,
+                think=False,
             )
         except Exception as e:
             print(f"Error generating LLM response: {e}")
@@ -134,9 +135,7 @@ class DialogManagerModule(AbstractModule):
         severity: PrivacyTextIU.DisclosureSeverity = PrivacyTextIU.DisclosureSeverity.LOW,
     ):
         """Interrupt the current conversation flow and redirect the topic."""
-        print(f"{self.name()}: Interrupt, severity={severity}")
-        self.current_utterance_had_disclosure = True
-        
+        self.current_utterance_has_disclosure = True
         if not self.active_interruption:
             self.active_interruption = (
                 LowSeverityRobotInterruption(self)

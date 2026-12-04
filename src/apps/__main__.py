@@ -18,7 +18,7 @@ SPEAKER_UDP_PORT = 52002
 MIC_BUFFER_MS = 20
 AUDIO_GATE_SLEEP_INTERVAL = 0.001
 DIALOG_MODEL = "llama3.2:1b"
-PRIVACY_SCANNER_MODEL = "qwen3:0.6b"
+PRIVACY_SCANNER_MODEL = "qwen3:1.7b"
 DIALOG_SYSTEM_ROLE = Path("config/dialog_system_role.txt").read_text(encoding="utf-8").strip()
 PRIVACY_SCANNER_SYSTEM_ROLE = Path("config/privacy_scanner_system_role.txt").read_text(encoding="utf-8").strip()
 
@@ -34,7 +34,7 @@ text_callback = retico_core.debug.CallbackModule(callback=text_candidate_callbac
 
 asr = WhisperASRModule()
 tts = SpeechBrainTTSModule(language="en")
-privacy_scanner = PrivacyScannerModule(detection_mode="llm", model=PRIVACY_SCANNER_MODEL, system_prompt=PRIVACY_SCANNER_SYSTEM_ROLE, debug=False)
+privacy_scanner = PrivacyScannerModule(detection_mode="text", model=PRIVACY_SCANNER_MODEL, system_prompt=PRIVACY_SCANNER_SYSTEM_ROLE, debug=True)
 dm = DialogManagerModule(sota=sota, llm_model=DIALOG_MODEL, llm_system_prompt=DIALOG_SYSTEM_ROLE)
 audio_filter = AudioGatingModule(tts, sleep_interval=AUDIO_GATE_SLEEP_INTERVAL, animation_state_hook=dm.motion_controller.animation_state_hook)
 
