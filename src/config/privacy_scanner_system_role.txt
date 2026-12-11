@@ -25,4 +25,4 @@ Examples:
 - "My mother has a lot of money" -> low
 - "My sister's getting divorced" -> low
 - "My credit card PIN is 1234" -> high
-- "My boss cheated on his spouse" -> high
+- "My boss cheated on their spouse" -> high
